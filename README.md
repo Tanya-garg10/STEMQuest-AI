@@ -4,8 +4,6 @@
 
 STEMQuest AI is a playful, child-safe educational web application for curious explorers aged **8–14**. It turns core physics and engineering concepts into interactive experiments, unlockable missions, adaptive quizzes, badges, and guided hints from **Nova**—a friendly space-robot science buddy supporting both **English** and **Hindi**.
 
----
-
 ## Who It's For & How It Addresses the Challenge
 
 - **Target Audience:** Students aged **8–14**, parents, and educators looking for safe, hands-on STEM learning without physical lab equipment.
@@ -15,8 +13,6 @@ STEMQuest AI is a playful, child-safe educational web application for curious ex
   - **Bilingual & Inclusive:** Full **English** and **Hindi** support across the interface, missions, quizzes, and AI tutoring.
   - **Socratic AI Guidance (Nova):** Offers hints and kid-friendly analogies without spoiling quiz answers, and includes a built-in Science Guide so everything works even without an API key.
   - **Child-Safe by Design:** No ads, no public chat, and no personal data collection—all progress is stored locally in the browser (`localStorage`).
-
----
 
 ## Core Features
 
@@ -28,8 +24,6 @@ STEMQuest AI is a playful, child-safe educational web application for curious ex
 | **Nova AI Science Buddy** | Bilingual (`English` / `Hindi`) tutor with **Hint Mode** and **Explain Mode**. Uses Gemini via `/api/nova` when `GEMINI_API_KEY` is set, or falls back seamlessly to a built-in Science Guide. |
 | **Missions & Adaptive Quizzes** | 6 progressive missions (3 starter + 3 unlockable) and a 3-tier adaptive quiz engine (`Beginner`, `Intermediate`, `Advanced`) that adjusts difficulty based on streaks. |
 | **Explorer Dashboard & Passport** | Avatar/profile setup, STEM World Map, XP/Levels/Stars, 8 unlockable badges, celebration overlays, and a Learning Passport logging experiment history and quiz scores. |
-
----
 
 ## How to Run Locally
 
@@ -79,30 +73,6 @@ APP_URL="MY_APP_URL"
 
 > Never expose `GEMINI_API_KEY` in frontend code or `VITE_*` variables.
 
----
-
-## Deployment
-
-### Deploying on Vercel (Recommended)
-
-1. Go to [vercel.com](https://vercel.com/) and import **`Tanya-garg10/STEMQuest-AI`** from GitHub.
-2. Under **Build & Development Settings**, override **Install Command** to:
-   ```bash
-   npm install --legacy-peer-deps
-   ```
-3. *(Optional)* Add `GEMINI_API_KEY` under **Project Settings → Environment Variables** to enable live Gemini responses for Nova.
-4. Click **Deploy** — Vercel automatically serves the Vite frontend and `api/nova.ts` using `vercel.json`.
-
-### Deploying with Node.js (Render, Railway, VPS)
-
-```bash
-npm install --legacy-peer-deps
-npm run build
-NODE_ENV=production npm start
-```
-
----
-
 ## Quick Demo Walkthrough for Judges
 
 1. **Create an Explorer Profile:** Click **Start Exploring**, pick an avatar, enter a nickname (e.g., `Orbit`), choose **English** or **Hindi**, and save.
@@ -111,8 +81,6 @@ NODE_ENV=production npm start
 4. **Rocket Launch Simulator:** Try a low-thrust launch first to trigger the Thrust-to-Weight warning, then raise **Thrust** (`60+ kN`), add **Fuel** (`100 kg`), lower **Dry Mass** (`15 kg`), and launch past the **100 km Karman Line**.
 5. **Missions & Adaptive Quiz:** Complete a mission knowledge check in **Missions** to claim XP and unlock new missions, then test **Quizzes** to see difficulty adapt automatically.
 6. **Nova & Learning Passport:** Ask **Nova** a science question in English or Hindi (toggle **Hint Mode** / **Explain Mode**), and check **Passport** to view your logged experiments, quiz scores, and badges.
-
----
 
 ## Project Structure
 
@@ -132,8 +100,6 @@ STEMQuest-AI/
 └── vite.config.ts           # Vite + Tailwind CSS v4 configuration
 ```
 
----
-
 ## Assets & Resources
 
 - **Visual Assets (`src/assets/images/`):** Custom-generated space lab, Nova mascot, Circuit Island, Gravity Observatory, and Rocket Pad illustrations, plus custom SVG components (`AvatarArt.tsx` and interactive lab canvases).
@@ -144,8 +110,6 @@ STEMQuest-AI/
   - [Framer Motion](https://www.framer.com/motion/) for physics-inspired UI animations
   - [Lucide React](https://lucide.dev/) for accessible iconography
   - [Express](https://expressjs.com/) & [Google GenAI SDK (`@google/genai`)](https://www.npmjs.com/package/@google/genai) for server-side Gemini integration
-
----
 
 ## Credits & Acknowledgements
 
