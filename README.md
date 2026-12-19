@@ -4,40 +4,41 @@
 
 STEMQuest AI is a playful, child-safe educational web application for curious explorers aged **8–14**. It turns core physics and engineering concepts into interactive experiments, unlockable missions, adaptive quizzes, badges, and guided hints from **Nova**—a friendly space-robot science buddy supporting both **English** and **Hindi**.
 
+---
+
 ## Who It's For & How It Addresses the Challenge
 
-- **Target Audience:** Students aged **8–14**, parents, and educators looking for safe, hands-on STEM learning without needing physical lab kits.
-- **The Challenge:** Many young learners find physics and engineering abstract or intimidating when taught only through textbooks, and interactive tools are rarely accessible in regional languages or safe for kids (no ads, no public chat, no personal data collection).
-- **Our Solution:**
-  - **Hands-On Virtual Labs:** Real-time, physics-driven simulations (Ohm's Law circuits, free-fall gravity with vacuum/drag comparison, and Newton's Second Law rocket launches) where kids learn by experimenting.
-  - **Bilingual & Inclusive:** Full **English** and **Hindi** support across UI, missions, quizzes, and AI tutoring.
-  - **Socratic AI Buddy (Nova):** Guides learners with hints and kid-friendly analogies rather than giving away quiz answers, with an automatic built-in fallback guide so it works even offline/without an API key.
-  - **Gamified Progression:** Unlockable missions, adaptive quizzes, XP, levels, and a local Learning Passport stored strictly in browser `localStorage`.
+- **Target Audience:** Students aged **8–14**, parents, and educators looking for safe, hands-on STEM learning without physical lab equipment.
+- **The Challenge:** Abstract physics and engineering concepts can feel intimidating when taught only through textbooks, and interactive tools are rarely available in regional languages or designed safely for kids.
+- **How STEMQuest AI Solves It:**
+  - **Interactive Virtual Labs:** Real-time physics simulations (Ohm's Law circuits, free-fall gravity with vacuum/air-drag comparison, and Newton's Second Law rocket launches) where learners test hypotheses directly.
+  - **Bilingual & Inclusive:** Full **English** and **Hindi** support across the interface, missions, quizzes, and AI tutoring.
+  - **Socratic AI Guidance (Nova):** Offers hints and kid-friendly analogies without spoiling quiz answers, and includes a built-in Science Guide so everything works even without an API key.
+  - **Child-Safe by Design:** No ads, no public chat, and no personal data collection—all progress is stored locally in the browser (`localStorage`).
 
-## Features
+---
 
-1. **Landing Page** — Animated space-themed hero with Nova mascot spotlight, interactive feature cards, 3-step How It Works section, and starter mission previews.
-2. **Explorer Profile** — Choose a cartoon avatar, nickname, age group (`8–10`, `11–12`, `13–14`), favorite subjects, and language (`English` or `Hindi`). Stored strictly in browser `localStorage` with zero sensitive personal information collected.
-3. **Explorer Dashboard** — Personalized welcome banner, XP/Level/Stars tracker, Daily Mission card, interactive STEM World Map (Circuit Island, Gravity Observatory, Rocket Launch Pad), and achievement badge collection.
-4. **Circuit Builder Lab** — Working interactive SVG electrical simulation with battery voltage (`1.5V` / `3.0V`), clickable wires (`A`, `B`, `C`), interactive switch lever, series bulbs (`1` / `2`), and material selector (`Copper` conductor, `Graphite` resistor, `Rubber` insulator). Computes current using Ohm’s Law (`I = V ÷ R`) and animates electron flow only when the loop is complete and conducting.
-5. **Gravity Lab** — Interactive free-fall simulation featuring Earth (`9.81 m/s²`), Moon (`1.62 m/s²`), Mars (`3.72 m/s²`), and custom gravity controls. Includes adjustable height, object mass, optional **Feather vs. Heavy Object Compare Mode** (Vacuum vs. Air Drag), live animated drop column, exact physics readouts (`t = √(2h/g)`, `v = g·t`, `PE = mgh`), and a session comparison table.
-6. **Rocket Launch Simulator** — Discrete physics flight model with adjustable engine thrust, fuel load, rocket dry mass, and Earth/Moon launch pads. Demonstrates Newton’s Second Law (`F = m × a`), live thrust-to-weight ratio check, liftoff animation, fuel consumption, altitude milestones (`10 km Stratosphere`, `100 km Karman Space Line`), and a real-time Altitude vs. Time SVG chart.
-7. **Nova AI Science Buddy** — Bilingual (`English` / `Hindi`) robot assistant with **Hint Mode** (Socratic clues without spoiling quiz answers) and **Explain Mode** (kid-friendly analogies). Calls Gemini through the secure server-side `/api/nova` endpoint when `GEMINI_API_KEY` is configured, and gracefully uses a transparent built-in Science Guide when no key is available.
-8. **Unlockable Mission System** — 6 progressive missions (3 starter + 3 unlockable) combining lab objectives, step-by-step instructions, inline knowledge checks, and duplicate-safe XP/Star rewards.
-9. **Adaptive Quizzes** — Multiple-choice bilingual quiz engine spanning `Beginner`, `Intermediate`, and `Advanced` tiers that automatically steps up after 2 consecutive correct answers and gently steps down after 2 misses.
-10. **Rewards & Celebration System** — XP points, Explorer levels, stars, 8 unlockable achievement badges, and spring-animated celebration overlays.
-11. **Learning Passport** — Full record of completed missions, subject-wise progress, quiz scores, logged experiment history (with real metrics), earned badges, and a safe local reset control.
-12. **Safety & Accessibility** — No public chat, no personal data collection, keyboard-accessible interactive controls, visible focus rings, tabular numeric displays, and dual-coded state labels.
+## Core Features
 
-## Tech Stack
+| Module | What It Does |
+| --- | --- |
+| **Circuit Builder Lab** | Interactive SVG circuit with `1.5V` / `3.0V` battery, clickable wires (`A`, `B`, `C`), switch lever, series bulbs (`1` / `2`), and material selector (`Copper`, `Graphite`, `Rubber`). Computes current via Ohm's Law (`I = V ÷ R`) and animates electron flow when closed. |
+| **Gravity Lab** | Free-fall simulation across Earth (`9.81 m/s²`), Moon (`1.62 m/s²`), Mars (`3.72 m/s²`), and custom gravity. Includes **Feather vs. Heavy Object Compare Mode** (Vacuum vs. Air Drag), live kinematics (`t = √(2h/g)`, `v = g·t`, `PE = mgh`), and a trial comparison table. |
+| **Rocket Launch Simulator** | Discrete flight model with adjustable thrust, fuel load, dry mass, and Earth/Moon pads. Demonstrates Newton's Second Law (`F = m × a`), thrust-to-weight checks, altitude milestones (`10 km`, `100 km` Karman Line), and a live Altitude vs. Time SVG chart. |
+| **Nova AI Science Buddy** | Bilingual (`English` / `Hindi`) tutor with **Hint Mode** and **Explain Mode**. Uses Gemini via `/api/nova` when `GEMINI_API_KEY` is set, or falls back seamlessly to a built-in Science Guide. |
+| **Missions & Adaptive Quizzes** | 6 progressive missions (3 starter + 3 unlockable) and a 3-tier adaptive quiz engine (`Beginner`, `Intermediate`, `Advanced`) that adjusts difficulty based on streaks. |
+| **Explorer Dashboard & Passport** | Avatar/profile setup, STEM World Map, XP/Levels/Stars, 8 unlockable badges, celebration overlays, and a Learning Passport logging experiment history and quiz scores. |
 
-- **Frontend:** React 19, TypeScript, Vite, Tailwind CSS v4, Framer Motion, Lucide React
-- **Persistence:** Browser `localStorage` (`stemquest_profile_v1`, `stemquest_progress_v1`)
-- **AI Backend:** Express (`server.ts`) and Vercel Serverless Function (`api/nova.ts`) using `@google/genai` (server-side only)
+---
 
 ## How to Run Locally
 
-> **Zero-config friendly:** STEMQuest AI runs out of the box without any API keys—Nova automatically uses its built-in bilingual Science Guide when `GEMINI_API_KEY` is not set.
+> **Zero-config friendly:** STEMQuest AI works out of the box without any API keys—Nova automatically uses its built-in bilingual Science Guide when `GEMINI_API_KEY` is not set.
+
+### Prerequisites
+- [Node.js](https://nodejs.org/) (v18+ recommended)
+
+### Setup & Start
 
 ```bash
 # 1. Clone the repository
@@ -45,45 +46,73 @@ git clone https://github.com/Tanya-garg10/STEMQuest-AI.git
 cd STEMQuest-AI
 
 # 2. Install dependencies
-npm install
+npm install --legacy-peer-deps
 
 # 3. (Optional) Copy environment template for live Gemini AI responses
 cp .env.example .env
 
-# 4. Start the full-stack development server (runs on http://localhost:3000)
+# 4. Start the full-stack development server (http://localhost:3000)
 npm run dev
 ```
 
 Open **http://localhost:3000** in your browser.
 
+### Available Scripts
+
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Starts Express + Vite dev server on port `3000` |
+| `npm run build` | Builds the production frontend bundle to `dist/` |
+| `npm run start` | Starts the production server (`node server.ts`) |
+| `npm run lint` | Runs TypeScript type checking (`tsc --noEmit`) |
+
 ### Environment Variables (`.env.example`)
 
 ```env
 # Optional: Enables live AI replies from Nova via /api/nova (server-side only).
-# When unset, STEMQuest AI transparently runs Nova's built-in Science Guide.
+# When unset, STEMQuest AI uses Nova's built-in bilingual Science Guide.
 GEMINI_API_KEY="MY_GEMINI_API_KEY"
 
-# Hosting URL used for runtime configuration
+# Optional: Hosting URL used for runtime configuration
 APP_URL="MY_APP_URL"
 ```
 
 > Never expose `GEMINI_API_KEY` in frontend code or `VITE_*` variables.
 
-## Scripts
+---
 
-- `npm run dev` — Starts Express + Vite dev server on port `3000`
-- `npm run build` — Builds the production frontend bundle to `dist/`
-- `npm run lint` — Runs TypeScript type checking (`tsc --noEmit`)
-- `npm run start` — Starts the production server (`node server.ts`)
+## Deployment
 
-## Demo Instructions
+### Deploying on Vercel (Recommended)
 
-1. **Create an Explorer Profile:** Click **Start Exploring**, choose an avatar, enter a nickname (e.g., `Orbit`), select English or Hindi, and save.
-2. **Circuit Builder:** Click **Labs → Circuit Builder**. Notice the bulb is off because Wires B and C are disconnected and the switch is OFF. Click Wire B, Wire C, and the Switch lever—watch electrons flow and the bulb glow! Click **Save Experiment Result** to unlock the *First Spark* badge and complete the *Light Up the Beacon* lab objective. Try switching material to **Rubber (Insulator)** to test electrical safety!
-3. **Gravity Lab:** Select the **Moon** preset (`1.62 m/s²`), enable **Compare with Feather (Vacuum)**, and click **Drop Object**. Both objects land together! Check the live trial comparison table below.
-4. **Rocket Launch Simulator:** Try launching with low thrust first to see the Thrust-to-Weight warning. Then raise **Thrust** (e.g., `60+ kN`), add **Fuel** (`100 kg`), lower **Dry Mass** (`15 kg`), and launch past the **100 km Karman Line**!
-5. **Missions & Adaptive Quiz:** Open **Missions** to pass the knowledge check and claim your one-time XP reward (unlocking intermediate/advanced missions). Try **Quizzes** to watch the difficulty automatically adapt.
-6. **Nova & Learning Passport:** Open **Nova** to ask a science question in English or Hindi (toggle between **Hint Mode** and **Explain Mode**), then visit **Passport** to inspect your logged experiments, quiz scores, badges, and progress bars.
+1. Go to [vercel.com](https://vercel.com/) and import **`Tanya-garg10/STEMQuest-AI`** from GitHub.
+2. Under **Build & Development Settings**, override **Install Command** to:
+   ```bash
+   npm install --legacy-peer-deps
+   ```
+3. *(Optional)* Add `GEMINI_API_KEY` under **Project Settings → Environment Variables** to enable live Gemini responses for Nova.
+4. Click **Deploy** — Vercel automatically serves the Vite frontend and `api/nova.ts` using `vercel.json`.
+
+### Deploying with Node.js (Render, Railway, VPS)
+
+```bash
+npm install --legacy-peer-deps
+npm run build
+NODE_ENV=production npm start
+```
+
+---
+
+## Quick Demo Walkthrough for Judges
+
+1. **Create an Explorer Profile:** Click **Start Exploring**, pick an avatar, enter a nickname (e.g., `Orbit`), choose **English** or **Hindi**, and save.
+2. **Circuit Builder:** Open **Labs → Circuit Builder**. Click **Wire B**, **Wire C**, and the **Switch** lever to complete the circuit and watch electrons flow. Click **Save Experiment Result** to earn the *First Spark* badge, or switch the material to **Rubber (Insulator)** to test safety.
+3. **Gravity Lab:** Pick the **Moon** preset (`1.62 m/s²`), enable **Compare with Feather (Vacuum)**, and click **Drop Object** to see both objects land simultaneously.
+4. **Rocket Launch Simulator:** Try a low-thrust launch first to trigger the Thrust-to-Weight warning, then raise **Thrust** (`60+ kN`), add **Fuel** (`100 kg`), lower **Dry Mass** (`15 kg`), and launch past the **100 km Karman Line**.
+5. **Missions & Adaptive Quiz:** Complete a mission knowledge check in **Missions** to claim XP and unlock new missions, then test **Quizzes** to see difficulty adapt automatically.
+6. **Nova & Learning Passport:** Ask **Nova** a science question in English or Hindi (toggle **Hint Mode** / **Explain Mode**), and check **Passport** to view your logged experiments, quiz scores, and badges.
+
+---
 
 ## Project Structure
 
@@ -99,22 +128,27 @@ STEMQuest-AI/
 │   └── types.ts             # TypeScript interfaces
 ├── .env.example             # Environment variable template
 ├── package.json             # Dependencies and npm scripts
-└── vercel.json              # Vercel deployment routing config
+├── vercel.json              # Vercel deployment routing config
+└── vite.config.ts           # Vite + Tailwind CSS v4 configuration
 ```
+
+---
 
 ## Assets & Resources
 
-- **Visual Assets (`src/assets/images/`):** Custom-generated space lab, Nova mascot, Circuit Island, Gravity Observatory, and Rocket Pad illustrations, plus bespoke SVG components (`AvatarArt.tsx`, interactive lab canvases).
+- **Visual Assets (`src/assets/images/`):** Custom-generated space lab, Nova mascot, Circuit Island, Gravity Observatory, and Rocket Pad illustrations, plus custom SVG components (`AvatarArt.tsx` and interactive lab canvases).
 - **Curriculum & Quiz Dataset (`src/data/content.ts`):** Hand-crafted bilingual (English & Hindi) missions, 3-tier adaptive quiz bank, achievement badges, and Nova's offline Science Guide.
 - **Libraries & APIs:**
   - [React 19](https://react.dev/) & [TypeScript](https://www.typescriptlang.org/)
   - [Vite](https://vite.dev/) & [Tailwind CSS v4](https://tailwindcss.com/)
   - [Framer Motion](https://www.framer.com/motion/) for physics-inspired UI animations
   - [Lucide React](https://lucide.dev/) for accessible iconography
-  - [Express](https://expressjs.com/) & [Google GenAI SDK (`@google/genai`)](https://www.npmjs.com/package/@google/genai) for secure server-side Gemini integration
+  - [Express](https://expressjs.com/) & [Google GenAI SDK (`@google/genai`)](https://www.npmjs.com/package/@google/genai) for server-side Gemini integration
+
+---
 
 ## Credits & Acknowledgements
 
-- **Open-Source Ecosystem:** Built on top of React, Vite, Tailwind CSS, Framer Motion, Lucide Icons, Express, and TypeScript.
-- **AI & Tutoring:** Powered optionally by the Google Gemini API (`@google/genai`) for Nova's bilingual Socratic hints and explanations; AI coding assistants were used to help scaffold and refine components and bilingual content.
+- **Open-Source Ecosystem:** Built with React, Vite, Tailwind CSS, Framer Motion, Lucide Icons, Express, and TypeScript.
+- **AI & Tutoring:** Optionally powered by the Google Gemini API (`@google/genai`) for Nova's bilingual Socratic hints and explanations; AI coding assistants were used to help scaffold and refine components and bilingual content.
 - **Scientific Models:** Physics simulations follow standard educational kinematics (`t = √(2h/g)`), Ohm's Law (`I = V ÷ R`), and Newton's Second Law of Motion (`F = m × a`).

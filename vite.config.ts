@@ -33,6 +33,12 @@ export default defineConfig(() => {
     optimizeDeps: {
       include: ['react', 'react-dom', 'react-dom/client', 'lucide-react'],
     },
+    // Prevent Vite from walking up parent directories (e.g. C:\postcss.config.mjs).
+    css: {
+      postcss: {
+        plugins: [],
+      },
+    },
     resolve: {
       dedupe: ['react', 'react-dom'],
       alias: {
