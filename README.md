@@ -14,8 +14,6 @@ STEMQuest AI is a playful, child-safe educational web application for curious ex
   - **Socratic AI Buddy (Nova):** Guides learners with hints and kid-friendly analogies rather than giving away quiz answers, with an automatic built-in fallback guide so it works even offline/without an API key.
   - **Gamified Progression:** Unlockable missions, adaptive quizzes, XP, levels, and a local Learning Passport stored strictly in browser `localStorage`.
 
----
-
 ## Features
 
 1. **Landing Page** — Animated space-themed hero with Nova mascot spotlight, interactive feature cards, 3-step How It Works section, and starter mission previews.
@@ -31,15 +29,11 @@ STEMQuest AI is a playful, child-safe educational web application for curious ex
 11. **Learning Passport** — Full record of completed missions, subject-wise progress, quiz scores, logged experiment history (with real metrics), earned badges, and a safe local reset control.
 12. **Safety & Accessibility** — No public chat, no personal data collection, keyboard-accessible interactive controls, visible focus rings, tabular numeric displays, and dual-coded state labels.
 
----
-
 ## Tech Stack
 
 - **Frontend:** React 19, TypeScript, Vite, Tailwind CSS v4, Framer Motion, Lucide React
 - **Persistence:** Browser `localStorage` (`stemquest_profile_v1`, `stemquest_progress_v1`)
 - **AI Backend:** Express (`server.ts`) and Vercel Serverless Function (`api/nova.ts`) using `@google/genai` (server-side only)
-
----
 
 ## How to Run Locally
 
@@ -75,35 +69,12 @@ APP_URL="MY_APP_URL"
 
 > Never expose `GEMINI_API_KEY` in frontend code or `VITE_*` variables.
 
----
-
 ## Scripts
 
 - `npm run dev` — Starts Express + Vite dev server on port `3000`
 - `npm run build` — Builds the production frontend bundle to `dist/`
 - `npm run lint` — Runs TypeScript type checking (`tsc --noEmit`)
 - `npm run start` — Starts the production server (`node server.ts`)
-
----
-
-## Deployment
-
-### Deploying on Vercel
-
-1. Push this repository to GitHub, GitLab, or Bitbucket.
-2. Import the project into [Vercel](https://vercel.com/).
-3. Vercel automatically detects Vite and serves `api/nova.ts` as a serverless endpoint using `vercel.json`.
-4. (Optional) Add `GEMINI_API_KEY` under **Project Settings → Environment Variables** to enable live Gemini AI responses for Nova.
-5. Click **Deploy**.
-
-### Deploying with Node.js
-
-```bash
-npm run build
-NODE_ENV=production npm start
-```
-
----
 
 ## Demo Instructions
 
@@ -113,8 +84,6 @@ NODE_ENV=production npm start
 4. **Rocket Launch Simulator:** Try launching with low thrust first to see the Thrust-to-Weight warning. Then raise **Thrust** (e.g., `60+ kN`), add **Fuel** (`100 kg`), lower **Dry Mass** (`15 kg`), and launch past the **100 km Karman Line**!
 5. **Missions & Adaptive Quiz:** Open **Missions** to pass the knowledge check and claim your one-time XP reward (unlocking intermediate/advanced missions). Try **Quizzes** to watch the difficulty automatically adapt.
 6. **Nova & Learning Passport:** Open **Nova** to ask a science question in English or Hindi (toggle between **Hint Mode** and **Explain Mode**), then visit **Passport** to inspect your logged experiments, quiz scores, badges, and progress bars.
-
----
 
 ## Project Structure
 
@@ -133,8 +102,6 @@ STEMQuest-AI/
 └── vercel.json              # Vercel deployment routing config
 ```
 
----
-
 ## Assets & Resources
 
 - **Visual Assets (`src/assets/images/`):** Custom-generated space lab, Nova mascot, Circuit Island, Gravity Observatory, and Rocket Pad illustrations, plus bespoke SVG components (`AvatarArt.tsx`, interactive lab canvases).
@@ -145,8 +112,6 @@ STEMQuest-AI/
   - [Framer Motion](https://www.framer.com/motion/) for physics-inspired UI animations
   - [Lucide React](https://lucide.dev/) for accessible iconography
   - [Express](https://expressjs.com/) & [Google GenAI SDK (`@google/genai`)](https://www.npmjs.com/package/@google/genai) for secure server-side Gemini integration
-
----
 
 ## Credits & Acknowledgements
 
