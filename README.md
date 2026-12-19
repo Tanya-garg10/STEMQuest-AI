@@ -4,6 +4,16 @@
 
 STEMQuest AI is a playful, child-safe educational web application for curious explorers aged **8–14**. It turns core physics and engineering concepts into interactive experiments, unlockable missions, adaptive quizzes, badges, and guided hints from **Nova**—a friendly space-robot science buddy supporting both **English** and **Hindi**.
 
+## Who It's For & How It Addresses the Challenge
+
+- **Target Audience:** Students aged **8–14**, parents, and educators looking for safe, hands-on STEM learning without needing physical lab kits.
+- **The Challenge:** Many young learners find physics and engineering abstract or intimidating when taught only through textbooks, and interactive tools are rarely accessible in regional languages or safe for kids (no ads, no public chat, no personal data collection).
+- **Our Solution:**
+  - **Hands-On Virtual Labs:** Real-time, physics-driven simulations (Ohm's Law circuits, free-fall gravity with vacuum/drag comparison, and Newton's Second Law rocket launches) where kids learn by experimenting.
+  - **Bilingual & Inclusive:** Full **English** and **Hindi** support across UI, missions, quizzes, and AI tutoring.
+  - **Socratic AI Buddy (Nova):** Guides learners with hints and kid-friendly analogies rather than giving away quiz answers, with an automatic built-in fallback guide so it works even offline/without an API key.
+  - **Gamified Progression:** Unlockable missions, adaptive quizzes, XP, levels, and a local Learning Passport stored strictly in browser `localStorage`.
+
 ---
 
 ## Features
@@ -31,18 +41,26 @@ STEMQuest AI is a playful, child-safe educational web application for curious ex
 
 ---
 
-## Installation
+## How to Run Locally
+
+> **Zero-config friendly:** STEMQuest AI runs out of the box without any API keys—Nova automatically uses its built-in bilingual Science Guide when `GEMINI_API_KEY` is not set.
 
 ```bash
-# 1. Install dependencies
+# 1. Clone the repository
+git clone https://github.com/Tanya-garg10/STEMQuest-AI.git
+cd STEMQuest-AI
+
+# 2. Install dependencies
 npm install
 
-# 2. Copy environment template (optional for live Gemini AI)
+# 3. (Optional) Copy environment template for live Gemini AI responses
 cp .env.example .env
 
-# 3. Start the full-stack development server (runs on http://localhost:3000)
+# 4. Start the full-stack development server (runs on http://localhost:3000)
 npm run dev
 ```
+
+Open **http://localhost:3000** in your browser.
 
 ### Environment Variables (`.env.example`)
 
@@ -98,8 +116,40 @@ NODE_ENV=production npm start
 
 ---
 
+## Project Structure
+
+```text
+STEMQuest-AI/
+├── api/nova.ts              # Vercel serverless endpoint for Nova AI (/api/nova)
+├── server.ts                # Express + Vite dev/production server
+├── src/
+│   ├── assets/images/       # Custom illustrations (hero lab, Nova mascot, STEM worlds)
+│   ├── components/          # UI & interactive labs (CircuitBuilder, GravityLab, RocketLaunchLab, QuizLab, etc.)
+│   ├── data/content.ts      # Bilingual missions, adaptive quizzes, badges, and Nova fallback guide
+│   ├── hooks/               # LocalStorage state & progression store (useStemQuestStore.ts)
+│   └── types.ts             # TypeScript interfaces
+├── .env.example             # Environment variable template
+├── package.json             # Dependencies and npm scripts
+└── vercel.json              # Vercel deployment routing config
+```
+
+---
+
+## Assets & Resources
+
+- **Visual Assets (`src/assets/images/`):** Custom-generated space lab, Nova mascot, Circuit Island, Gravity Observatory, and Rocket Pad illustrations, plus bespoke SVG components (`AvatarArt.tsx`, interactive lab canvases).
+- **Curriculum & Quiz Dataset (`src/data/content.ts`):** Hand-crafted bilingual (English & Hindi) missions, 3-tier adaptive quiz bank, achievement badges, and Nova's offline Science Guide.
+- **Libraries & APIs:**
+  - [React 19](https://react.dev/) & [TypeScript](https://www.typescriptlang.org/)
+  - [Vite](https://vite.dev/) & [Tailwind CSS v4](https://tailwindcss.com/)
+  - [Framer Motion](https://www.framer.com/motion/) for physics-inspired UI animations
+  - [Lucide React](https://lucide.dev/) for accessible iconography
+  - [Express](https://expressjs.com/) & [Google GenAI SDK (`@google/genai`)](https://www.npmjs.com/package/@google/genai) for secure server-side Gemini integration
+
+---
+
 ## Credits & Acknowledgements
 
-- Built with React, TypeScript, Tailwind CSS, Framer Motion, and Lucide React.
-- Optional live AI tutoring powered by the Google Gemini API (`@google/genai`).
-- Physics formulas follow standard educational kinematics, Ohm’s Law, and Newton’s Laws of Motion.
+- **Open-Source Ecosystem:** Built on top of React, Vite, Tailwind CSS, Framer Motion, Lucide Icons, Express, and TypeScript.
+- **AI & Tutoring:** Powered optionally by the Google Gemini API (`@google/genai`) for Nova's bilingual Socratic hints and explanations; AI coding assistants were used to help scaffold and refine components and bilingual content.
+- **Scientific Models:** Physics simulations follow standard educational kinematics (`t = √(2h/g)`), Ohm's Law (`I = V ÷ R`), and Newton's Second Law of Motion (`F = m × a`).
