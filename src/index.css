@@ -1,0 +1,114 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Outfit", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: #f6f7fc;
+    color: #181a38;
+  }
+
+  body {
+    margin: 0;
+    min-height: 100vh;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  :focus-visible {
+    outline: 3px solid #7c3aed;
+    outline-offset: 2px;
+  }
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+/* Custom accessible range slider */
+input[type="range"].stem-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 10px;
+  border-radius: 9999px;
+  background: #e2e8f0;
+  outline: none;
+  cursor: pointer;
+}
+
+input[type="range"].stem-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  background: #6d28d9;
+  border: 3px solid #ffffff;
+  box-shadow: 0 2px 8px rgba(109, 40, 217, 0.35);
+  transition: transform 0.15s ease;
+}
+
+input[type="range"].stem-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.1);
+}
+
+input[type="range"].stem-slider::-moz-range-thumb {
+  width: 24px;
+  height: 24px;
+  border-radius: 9999px;
+  background: #6d28d9;
+  border: 3px solid #ffffff;
+  box-shadow: 0 2px 8px rgba(109, 40, 217, 0.35);
+  transition: transform 0.15s ease;
+}
+
+.cosmic-grid {
+  background-image:
+    radial-gradient(rgba(148, 163, 184, 0.18) 1px, transparent 1px);
+  background-size: 24px 24px;
+}
+
+@keyframes electronDash {
+  to {
+    stroke-dashoffset: -32;
+  }
+}
+
+.animate-electron-flow {
+  animation: electronDash 0.9s linear infinite;
+}
+
+.animate-electron-slow {
+  animation: electronDash 1.9s linear infinite;
+}
+
+@keyframes softFloat {
+  0%, 100% {
+    transform: translateY(0px);
+  }
+  50% {
+    transform: translateY(-8px);
+  }
+}
+
+.animate-soft-float {
+  animation: softFloat 4.5s ease-in-out infinite;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-electron-flow,
+  .animate-electron-slow,
+  .animate-soft-float {
+    animation: none;
+  }
+}

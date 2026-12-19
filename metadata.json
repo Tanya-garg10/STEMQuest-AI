@@ -1,0 +1,6 @@
+{
+  "name": "STEMQuest AI",
+  "description": "Learn. Experiment. Explore. A gamified STEM learning platform for children aged 8–14 with interactive Circuit, Gravity, and Rocket simulations, missions, adaptive quizzes, and Nova the AI science buddy.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
